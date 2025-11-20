@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolia tentang planet dalam</title>
+    <!-- Muat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat Three.js untuk Visualisasi 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        /* Menggunakan font Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Warna utama: Biru Tua / Hampir Hitam */
+            background-color: #0d1117; 
+            color: #ffffff; /* Teks Putih */
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+        /* Style untuk Canvas 3D */
+        #solar-system-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10; /* Pastikan di belakang semua konten */
+            opacity: 0.5; /* Agar tidak terlalu mengganggu pembacaan */
+        }
+        /* Efek hover pada kartu */
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(11, 23, 44, 0.4);
+        }
+    </style>
+</head>
+<body class="selection:bg-sky-500 selection:text-white">
+
+    <!-- Kontainer Utama -->
+    <div id="content" class="relative z-10 min-h-screen">
+        
+        <!-- Header Navigasi -->
+        <header class="p-6 md:p-8 sticky top-0 bg-[#0d1117]/90 backdrop-blur-sm shadow-lg z-50">
+            <nav class="max-w-6xl mx-auto flex justify-between items-center">
+                <a href="#home" class="text-2xl font-bold text-sky-400">
+                    <span class="inline-block align-middle mr-2">🚀</span> ANTARIKSA
+                </a>
+                <div class="space-x-4 hidden md:flex">
+                    <a href="#tentang" class="text-white hover:text-sky-400 transition duration-300">Tentang</a>
+                    <a href="#keahlian" class="text-white hover:text-sky-400 transition duration-300">Keahlian</a>
+                    <a href="#proyek" class="text-white hover:text-sky-400 transition duration-300">Proyek</a>
+                    <a href="#kontak" class="text-white hover:text-sky-400 transition duration-300">Kontak</a>
+                </div>
+                <!-- Tombol Menu Mobile (hanya sebagai placeholder) -->
+                <button class="md:hidden text-white hover:text-sky-400 transition duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Bagian Home/Jumbotron -->
+        <section id="home" class="py-20 md:py-32 flex items-center justify-center text-center px-4 max-w-6xl mx-auto min-h-[calc(100vh-80px)]">
+            <div>
+                <span class="text-lg font-medium text-sky-400 mb-4 block">Halo, saya siap meluncurkan proyek Anda!</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    <span class="block">Jelajahi Dunia</span>
+                    <span class="text-sky-300">Pengembangan Teknologi</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+                    Mahasiswa teknologi dengan fokus pada pengembangan web dan eksplorasi data. Saya mengubah ide-ide kompleks menjadi solusi digital yang fungsional dan indah.
+                </p>
+                <a href="#proyek" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 px-8 rounded-full shadow-xl transition duration-300 ease-in-out transform hover:scale-105">
+                    Lihat Proyek Saya
+                </a>
+            </div>
+        </section>
+
+        <!-- Konten Utama (Berada di atas kanvas 3D) -->
+        <main class="max-w-6xl mx-auto p-6 space-y-24">
+
+            <!-- Bagian Tentang Saya -->
+            <section id="tentang" class="pt-16">
+                <h2 class="text-4xl font-bold mb-8 text-center text-sky-400 border-b-2 border-sky-400/50 pb-2">Tentang pengertian planet dalam</h2>
+                <div class="bg-[#1a202c] p-8 rounded-xl shadow-2xl backdrop-blur-sm bg-opacity-80">
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Sejak mengenal dunia pemrograman, saya terpesona oleh cara teknologi dapat menyelesaikan masalah skala besar. Seperti halnya planet yang mengorbit, saya percaya pada sistem yang terstruktur, bergerak dengan presisi, dan memiliki dampak yang berkelanjutan. Portfolio ini adalah demonstrasi dari prinsip tersebut—memadukan logika pemrograman dengan desain yang terinspirasi dari keindahan kosmos.
+                    </p>
+                    <p class="text-gray-300 text-lg mt-4 leading-relaxed">
+                        Saat ini, saya mendalami studi tentang <span class="text-sky-300 font-semibold">Struktur Data dan Algoritma</span> serta praktik terbaik dalam <span class="text-sky-300 font-semibold">Pengembangan Front-end</span>. Mari kita bangun sesuatu yang monumental!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Bagian Keahlian -->
+            <section id="keahlian" class="pt-16">
+                <h2 class="text-4xl font-bold mb-8 text-center text-sky-400 border-b-2 border-sky-400/50 pb-2">Keahlian Teknis (Bahan Bakar Roket)</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    
+                    <div class="bg-[#1a202c] p-6 rounded-lg shadow-xl card-hover transition duration-300">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-yellow-500" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20.73c.6.22 1.25.35 1.9.35 4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9c0 .7.13 1.35.35 1.9l.06.14 7.6 7.6zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-3.5 12.5a.5.5 0 100 1 .5.5 0 000-1zM11 10.75a.75.75 0 000-1.5.75.75 0 000 1.5zm1 2.25a.5.5 0 100 1 .5.5 0 000-1zm-3.5-3.5a.5.5 0 100 1 .5.5 0 000-1z"/></svg>
+                        <h3 class="text-xl font-semibold text-white">JavaScript/TypeScript</h3>
+                        <p class="text-sm text-gray-400">Logika Inti</p>
+                    </div>
+
+                    <div class="bg-[#1a202c] p-6 rounded-lg shadow-xl card-hover transition duration-300">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-sky-500" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 14h-2.5v-2.5H9.5V16H7v-4h2.5V9.5h5V12H17v4z"/></svg>
+                        <h3 class="text-xl font-semibold text-white">React / Vue</h3>
+                        <p class="text-sm text-gray-400">Framework UI</p>
+                    </div>
+
+                    <div class="bg-[#1a202c] p-6 rounded-lg shadow-xl card-hover transition duration-300">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-red-500" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.92 11.66c-.63-.92-1.39-1.68-2.28-2.28L12 2 4.36 9.38c-.89.6-1.65 1.36-2.28 2.28-.63.92-1.08 1.95-1.08 3.06 0 3.86 3.14 7 7 7 1.11 0 2.14-.45 3.06-1.08l.38-.26.38.26c.92.63 1.95 1.08 3.06 1.08 3.86 0 7-3.14 7-7 0-1.11-.45-2.14-1.08-3.06zM12 19c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                        <h3 class="text-xl font-semibold text-white">Node.js / Python</h3>
+                        <p class="text-sm text-gray-400">Back-end / Data</p>
+                    </div>
+
+                    <div class="bg-[#1a202c] p-6 rounded-lg shadow-xl card-hover transition duration-300">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-green-500" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                        <h3 class="text-xl font-semibold text-white">Firestore / MongoDB</h3>
+                        <p class="text-sm text-gray-400">Database</p>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- Bagian Proyek -->
+            <section id="proyek" class="pt-16">
+                <h2 class="text-4xl font-bold mb-8 text-center text-sky-400 border-b-2 border-sky-400/50 pb-2">Proyek (Misi Luar Angkasa)</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- Kartu Proyek 1 -->
+                    <div class="bg-[#1a202c] p-6 rounded-xl shadow-2xl card-hover transition duration-300 flex flex-col">
+                        <h3 class="text-2xl font-bold text-sky-300 mb-2">Penjelasan tentang planet dalam</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Teknologi: React, Tailwind CSS, Firebase</p>
+                        <p class="text-gray-300 flex-grow">
+                            Planet dalam adalah planet-planet yang letaknya paling dekat dengan Matahari dan berada di bagian dalam sabuk asteroid. Disebut juga planet terestrial atau planet kebumian karena permukaannya padat seperti Bumi.
+                        </p>
+                        <a href="#" class="mt-4 text-sky-400 hover:text-sky-300 font-medium inline-flex items-center">
+                            Lihat Demo <span class="ml-2">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Kartu Proyek 2 -->
+                    <div class="bg-[#1a202c] p-6 rounded-xl shadow-2xl card-hover transition duration-300 flex flex-col">
+                        <h3 class="text-2xl font-bold text-sky-300 mb-2">Contoh planet dalam dan ciri-ciri planet dalam
+                        </h3>
+                        <p class="text-gray-400 mb-4 text-sm">Teknologi: Python, Matplotlib, Jupyter</p>
+                        <p class="text-gray-300 flex-grow">
+                            🪐 Anggota planet dalam:
+
+1. Merkurius – planet paling dekat dengan Matahari, tidak punya satelit, dan suhunya sangat ekstrem.
+
+
+2. Venus – disebut “bintang fajar” atau “bintang senja”, punya atmosfer tebal dan panas.
+
+
+3. Bumi – satu-satunya planet yang diketahui memiliki kehidupan.
+
+
+4. Mars – disebut “planet merah” karena banyak mengandung debu besi oksida.
+
+
+
+✨ Ciri-ciri planet dalam:
+
+Letaknya dekat dengan Matahari.
+
+Ukurannya kecil dibanding planet luar.
+
+Permukaannya padat dan berbatu.
+
+Tidak memiliki cincin.
+
+Sedikit atau tidak memiliki satelit.
+                        </p>
+                        <a href="#" class="mt-4 text-sky-400 hover:text-sky-300 font-medium inline-flex items-center">
+                            Lihat Kode <span class="ml-2">→</span>
+                        </a>
+                    </div>
+                    
+                </div>
+            </section>
+            
+            <!-- Bagian Kontak -->
+            <section id="kontak" class="pt-16 pb-20 text-center">
+                <h2 class="text-4xl font-bold mb-8 text-sky-400 border-b-2 border-sky-400/50 pb-2 inline-block">Kontak (Pusat Kendali Misi)</h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Tertarik untuk berkolaborasi dalam misi berikutnya? Kirimkan sinyal kepada saya!
+                </p>
+                <div class="space-y-4 md:space-y-0 md:space-x-8">
+                    <a href="mailto:nama@emailanda.com" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                        Kirim Email
+                    </a>
+                    <a href="https://linkedin.com/in/profil-anda" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                        LinkedIn
+                    </a>
+                </div>
+            </section>
+            
+        </main>
+
+        <!-- Footer -->
+        <footer class="p-4 text-center text-gray-400 border-t border-gray-700">
+            <p>&copy; 2024 Developer Antariksa. Dibuat dengan semangat teknologi dan inspirasi kosmik.</p>
+        </footer>
+
+    </div>
+
+    <!-- Kanvas Three.js untuk Tata Surya -->
+    <canvas id="solar-system-canvas"></canvas>
+
+    <script>
+        // Inisialisasi Firebase (Diperlukan untuk lingkungan ini, meskipun tidak digunakan untuk data)
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // --- Three.js: Visualisasi Tata Surya (Latar Belakang) ---
+        
+        // 1. Setup Dasar
+        const canvas = document.getElementById('solar-system-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // 2. Pencahayaan
+        const ambientLight = new THREE.AmbientLight(0x404040, 5); // Cahaya lembut
+        scene.add(ambientLight);
+
+        const sunLight = new THREE.PointLight(0xffffff, 1000, 1000);
+        sunLight.position.set(0, 0, 0);
+        scene.add(sunLight);
+
+        // 3. Objek Tata Surya
+        const sunGeometry = new THREE.SphereGeometry(3, 32, 32);
+        const sunMaterial = new THREE.MeshBasicMaterial({ color: 0xffa500 }); // Kuning/Oranye untuk Matahari
+        const sun = new THREE.Mesh(sunGeometry, sunMaterial);
+        scene.add(sun);
+        
+        // Fungsi untuk membuat Planet
+        function createPlanet(size, color, distance, speed, orbitSpeed) {
+            const geometry = new THREE.SphereGeometry(size, 32, 32);
+            const material = new THREE.MeshPhongMaterial({ color: color });
+            const mesh = new THREE.Mesh(geometry, material);
+            
+            // Container (Object3D) untuk orbit
+            const orbitContainer = new THREE.Object3D();
+            orbitContainer.add(mesh);
+            scene.add(orbitContainer);
+
+            // Set posisi awal planet
+            mesh.position.set(distance, 0, 0);
+
+            return { mesh, orbitContainer, distance, speed, orbitSpeed };
+        }
+
+        const planets = [
+            // Merkurius (kecil, cepat)
+            createPlanet(0.5, 0xaaaaaa, 7, 0.005, 0.001), 
+            // Bumi (standar, biru/hijau)
+            createPlanet(1.0, 0x3366ff, 15, 0.002, 0.0005), 
+            // Mars (kecil, merah)
+            createPlanet(0.7, 0xff4500, 22, 0.0015, 0.0003),
+            // Jupiter (besar, coklat)
+            createPlanet(1.8, 0xdda0dd, 35, 0.0008, 0.0001)
+        ];
+
+        // 4. Posisi Kamera Awal
+        camera.position.z = 50;
+
+        // 5. Loop Animasi
+        const animate = () => {
+            requestAnimationFrame(animate);
+
+            const time = Date.now() * 0.0001;
+            
+            // Rotasi Matahari
+            sun.rotation.y += 0.0005;
+
+            // Rotasi dan Orbit Planet
+            planets.forEach(p => {
+                // Rotasi Planet pada porosnya
+                p.mesh.rotation.y += p.speed;
+
+                // Orbit mengelilingi Matahari
+                p.orbitContainer.rotation.y += p.orbitSpeed;
+            });
+            
+            renderer.render(scene, camera);
+        };
+
+        // 6. Penanganan Resize
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+
+        // Mulai animasi
+        animate();
+        
+        // --- Akhir Three.js ---
+
+    </script>
+</body>
+</html>
